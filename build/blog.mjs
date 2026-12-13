@@ -19,7 +19,7 @@ function render(md) {
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens);
         const id = slugify(text);
-        if (depth === 2) toc.push({ id, text });
+        if (depth === 2) toc.push({ id, text: text.replace(/^\d+\.\s*/, "") });
         return `<h${depth} id="${id}">${text}</h${depth}>\n`;
       },
       link({ href, title, tokens }) {

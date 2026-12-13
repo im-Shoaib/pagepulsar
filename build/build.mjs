@@ -13,6 +13,8 @@ import { buildBlog } from "./blog.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
 const OUT = path.join(ROOT, "docs");
+// Last real content change for non-blog pages. Update this when those pages change, so lastmod stays truthful.
+const STATIC_LASTMOD = "2026-11-11";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -250,7 +252,7 @@ await buildBlog({ page, OUT, parts: { SITE, esc, ICONS, crumbs, scanForm, cta, b
 // ---------- SEO files ----------
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map((s) => `  <url><loc>${s.loc}</loc><lastmod>${s.lastmod || TODAY}</lastmod><priority>${s.priority}</priority></url>`).join("\n")}
+${sitemap.map((s) => `  <url><loc>${s.loc}</loc><lastmod>${s.lastmod || STATIC_LASTMOD}</lastmod><priority>${s.priority}</priority></url>`).join("\n")}
 </urlset>
 `);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *

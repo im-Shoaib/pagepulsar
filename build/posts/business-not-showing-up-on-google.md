@@ -143,3 +143,5 @@ You can show on the map without one. A website still helps, though. It gives Goo
 - Ask for reviews, and reply to them.
 
 If you'd rather not check the website side by hand, run your homepage through the free checker above. It looks at your site the way Google and your customers do, then tells you what to fix first. If you run a trade business, there's also a version built for [contractors](/contractor-website-checker/).
+
+Once people can find you, make sure the site works for them when they arrive. These two guides cover the most common problems: [why your website is slow on phones](/blog/website-slow-on-phones/) and [what the "Not secure" warning means](/blog/website-not-secure-warning/).
