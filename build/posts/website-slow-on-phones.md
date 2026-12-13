@@ -41,7 +41,7 @@ Swap it for one strong photo, a clear headline and a call or booking button. It 
 
 On WordPress, each plugin can add its own code to every page, even pages where it does nothing. Twenty or thirty plugins on top of a drag-and-drop page builder adds up fast.
 
-Go through your plugin list. Delete anything you no longer use. Where two plugins do similar jobs, keep the better one.
+Go through your plugin list and delete anything you no longer use. Where two plugins do a similar job, keep the better one.
 
 ## 5. Add-ons from other companies
 
@@ -59,7 +59,7 @@ Caching makes a big difference. Instead of building the page from scratch for ev
 
 Every font style is a separate download. A site that uses three fonts, each in regular, bold and italic, asks the phone to fetch nine font files before the text looks right.
 
-One or two fonts, in two or three weights, is enough for almost any business website.
+For almost any business website, one or two fonts in two or three weights is plenty.
 
 ## 8. The page jumps around while it loads
 

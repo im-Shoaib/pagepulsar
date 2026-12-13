@@ -4,7 +4,7 @@ Most people don't know exactly what it means, and they don't stop to look it up.
 
 Since October 2026 the stakes are higher. Google Chrome now [asks people for permission](https://blog.google/security/chrome-now-warns-before-insecure-http-connections/) before it opens a website that doesn't use a secure connection. So instead of a small label, a first-time visitor can get a full warning page before they see anything of yours at all.
 
-The fix is usually quick and often free. Here's what the warning means, how to tell which version you're dealing with, and how to get rid of it for good.
+Fixing it is usually quick, and often free. Here's what the warning means, how to tell which version you're dealing with, and how to get rid of it for good.
 
 ## What "Not secure" actually means
 
@@ -44,7 +44,7 @@ Installing a certificate isn't the end of it. Your site can now load over https,
 
 You need a redirect that automatically moves every visitor from `http://` to `https://`. Many hosts have a simple "Force HTTPS" switch. On WordPress, also go to **Settings → General** and make sure both addresses there start with `https://`.
 
-Test it by typing your address with `http://` in front. It should jump to the https version straight away.
+To test it, type your address with `http://` in front. It should jump to the https version straight away.
 
 ## Fix 3: Clean up mixed content
 
