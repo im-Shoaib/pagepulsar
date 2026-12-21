@@ -77,7 +77,7 @@
         return;
       }
       input.removeAttribute("aria-invalid");
-      track("scan_start", { business_type: type ? type.value : "" });
+      track("scan_start", { business_type: type ? type.value : "", position: form.getAttribute("data-pos") || "", page_path: window.location.pathname });
       var q = "?url=" + encodeURIComponent(url) + "&type=" + encodeURIComponent(type ? type.value : "general");
       var focus = form.getAttribute("data-focus");
       if (focus) q += "&focus=" + encodeURIComponent(focus);
@@ -95,6 +95,11 @@
     var msg = a.getAttribute("data-wa") || "Hi Shoaib, I'd like help with my website.";
     a.href = "https://wa.me/" + (cfg.whatsapp || "") + "?text=" + encodeURIComponent(msg);
     a.addEventListener("click", function () { track("cta_whatsapp_click", { position: a.getAttribute("data-pos") || "inline" }); });
+  });
+
+  /* Email clicks (the other contact route besides WhatsApp) */
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener("click", function () { track("cta_email_click", { page_path: window.location.pathname }); });
   });
 
   /* Consent + Google Analytics (loads only after Accept) */
