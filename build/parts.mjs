@@ -60,11 +60,13 @@ export function head({ title, description, path, noindex = false, schema = [], o
 <meta property="og:image" content="${SITE.url}${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(title)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE.url}${ogImage}">
+<meta name="twitter:image:alt" content="${esc(title)}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -126,7 +128,7 @@ export function footer() {
 }
 
 export function scanForm({ id = "scan", type = "general", focus = "", button = "Check it →" } = {}) {
-  return `<form class="scan-form" data-scan${focus ? ` data-focus="${focus}"` : ""} novalidate>
+  return `<form class="scan-form" data-scan data-pos="${id}"${focus ? ` data-focus="${focus}"` : ""} novalidate>
 <div class="field"><label for="${id}-url">Website</label><input id="${id}-url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourbusiness.com" required></div>
 <div class="field field-sm"><label for="${id}-type">Business</label><select id="${id}-type" name="type">${TYPES.map((t) => `<option value="${t.key}"${t.key === type ? " selected" : ""}>${esc(t.label)}</option>`).join("")}</select></div>
 <button class="btn btn-dark" type="submit">${button}</button>

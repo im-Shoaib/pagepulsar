@@ -9,12 +9,32 @@ import { LANDINGS, HOME_FAQS } from "./content.mjs";
 import { SITE, esc, ICONS, bizPhoto, BIZ_PHOTOS, head, header, footer, scanForm, ticks, phoneMock, cta, faqSection, faqSchema, breadcrumbSchema, crumbs, typesGrid, stepsRow, webAppSchema } from "./parts.mjs";
 import { PAGES } from "./pages.mjs";
 import { buildBlog } from "./blog.mjs";
+import { POSTS } from "./posts/index.mjs";
+
+// Which guides support each checker page (internal-link clusters).
+const GUIDES_FOR = {
+  "restaurant-website-checker": ["website-not-getting-calls", "business-not-showing-up-on-google", "website-slow-on-phones"],
+  "dental-website-checker": ["website-not-secure-warning", "website-not-getting-calls", "google-business-profile-vs-website"],
+  "salon-website-checker": ["website-not-secure-warning", "website-not-getting-calls", "business-not-showing-up-on-google"],
+  "contractor-website-checker": ["website-not-getting-calls", "business-not-showing-up-on-google", "google-business-profile-vs-website"],
+  "auto-repair-website-checker": ["website-slow-on-phones", "website-not-getting-calls", "business-not-showing-up-on-google"],
+  "mobile-friendly-test": ["website-slow-on-phones", "website-not-getting-calls"],
+  "website-accessibility-checker": ["website-not-secure-warning", "website-not-getting-calls"],
+  "ai-ready-website-checker": ["google-business-profile-vs-website", "business-not-showing-up-on-google"]
+};
+const guideCards = (slug) => (GUIDES_FOR[slug] || [])
+  .map((s) => POSTS.find((p) => p.slug === s))
+  .filter(Boolean)
+  .map((p) => `<a class="chip btn-ghost" style="text-decoration:none" href="/blog/${p.slug}/">${esc(p.short || p.title)}</a>`)
+  .join("");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
 const OUT = path.join(ROOT, "docs");
-// Last real content change for non-blog pages. Update this when those pages change, so lastmod stays truthful.
-const STATIC_LASTMOD = "2026-11-11";
+// Last real content change for non-blog pages. Update this ONLY when those pages
+// actually change (template, copy or links), so sitemap lastmod stays truthful.
+// Blog posts carry their own date/updated in build/posts/index.mjs.
+const STATIC_LASTMOD = "2026-12-21";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -222,6 +242,16 @@ ${stepsRow()}
 
 ${cta()}
 ${faqSection(l.faqs)}
+
+${guideCards(l.slug) ? `<section class="section" aria-labelledby="guides-title">
+<div class="wrap">
+<div class="card reveal">
+<h2 id="guides-title" style="font-size:24px">Guides that go with this check</h2>
+<p class="muted" style="margin:10px 0 16px">Plain-English fixes for the problems this checker looks for. See <a href="/how-scoring-works/">how the scoring works</a>.</p>
+<div class="chips">${guideCards(l.slug)}</div>
+</div>
+</div>
+</section>` : ""}
 
 <section class="section" aria-labelledby="more-title">
 <div class="wrap">

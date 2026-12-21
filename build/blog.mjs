@@ -143,7 +143,7 @@ ${cover(p, { sizes: "(max-width: 900px) 92vw, 400px" })}
 <span class="post-tag-sm">${esc(p.category)}</span>
 <h3>${esc(p.title)}</h3>
 <p>${esc(p.dek)}</p>
-<small>${fmtDate(p.updated || p.date)} · ${rendered[p.slug].minutes} min read</small>
+<small>${esc(SITE.owner)} · ${fmtDate(p.updated || p.date)} · ${rendered[p.slug].minutes} min read</small>
 </a>`;
   const index = `<main id="main">
 <div class="wrap">
