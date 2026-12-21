@@ -2,6 +2,46 @@
 // Cover images live in src/assets/img/blog/<slug>-800.webp, -1200.webp and -og.jpg (made by build/make-cover.mjs).
 export const POSTS = [
   {
+    slug: "website-not-getting-calls",
+    file: "website-not-getting-calls.md",
+    title: "Why Is My Website Not Getting Calls? 7 Reasons and Fixes",
+    short: "Website not getting calls",
+    seoTitle: "Website Not Getting Calls? 7 Reasons and How to Fix Them",
+    description: "Getting visitors but no calls or enquiries? The 7 most common reasons local business websites lose ready-to-call customers, and how to fix each one.",
+    dek: "Visitors who can't call you in one tap usually don't call at all. Here's how to find where your site loses them, and what to fix first.",
+    category: "More calls and bookings",
+    coverAlt: "Illustration of a phone with a call button and a website that hides its phone number",
+    coverLines: ["Why is my website", "not getting calls?"],
+    coverArt: "calls",
+    date: "2026-12-21",
+    related: [
+      ["Free website checker", "/"],
+      ["Contractor website checker", "/contractor-website-checker/"],
+      ["Mobile friendly test", "/mobile-friendly-test/"],
+      ["Restaurant website checker", "/restaurant-website-checker/"]
+    ]
+  },
+  {
+    slug: "google-business-profile-vs-website",
+    file: "google-business-profile-vs-website.md",
+    title: "Google Business Profile vs Website: Do You Still Need a Website?",
+    short: "Google Business Profile vs website",
+    seoTitle: "Do You Need a Website If You Have a Google Business Profile?",
+    description: "Your Google Business Profile brings calls, so is a website still worth it? What a profile can't do, what a website adds, and when you can skip one.",
+    dek: "A Google profile gets you found. A website is where customers decide. Here's what each one actually does, and when you need both.",
+    category: "Getting found on Google",
+    coverAlt: "Illustration comparing a Google Business Profile listing with a business website",
+    coverLines: ["Google profile or", "website — or both?"],
+    coverArt: "profile",
+    date: "2026-12-21",
+    related: [
+      ["Free website checker", "/"],
+      ["AI-ready website checker", "/ai-ready-website-checker/"],
+      ["Contractor website checker", "/contractor-website-checker/"],
+      ["Dental website checker", "/dental-website-checker/"]
+    ]
+  },
+  {
     slug: "website-not-secure-warning",
     file: "website-not-secure-warning.md",
     title: "Website Says \u201cNot Secure\u201d? What It Means and How to Fix It",
