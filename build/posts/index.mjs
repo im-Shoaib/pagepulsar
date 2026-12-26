@@ -2,6 +2,26 @@
 // Cover images live in src/assets/img/blog/<slug>-800.webp, -1200.webp and -og.jpg (made by build/make-cover.mjs).
 export const POSTS = [
   {
+    slug: "new-year-website-checklist-2027",
+    file: "new-year-website-checklist-2027.md",
+    title: "New Year Website Checklist 2027: 12 Things to Fix Before January",
+    short: "New Year website checklist 2027",
+    seoTitle: "New Year Website Checklist 2027: 12 Things to Fix Before January",
+    description: "12 things to fix before January: remove old dates, publish 2027 hours and prices everywhere the same day, test your form and phone, and match your Google Business Profile.",
+    dek: "January customers act on what they can verify. Here is how to make your hours, prices and Google listing true, current and in agreement, in one afternoon.",
+    category: "Getting found on Google",
+    coverAlt: "Illustration of a website checklist for the New Year with hours, prices and a Google listing being checked",
+    coverLines: ["New Year website", "checklist 2027"],
+    coverArt: "search",
+    date: "2026-12-26",
+    related: [
+      ["Free website checker", "/"],
+      ["Website accessibility checker", "/website-accessibility-checker/"],
+      ["AI-ready website checker", "/ai-ready-website-checker/"],
+      ["Contractor website checker", "/contractor-website-checker/"]
+    ]
+  },
+  {
     slug: "website-not-getting-calls",
     file: "website-not-getting-calls.md",
     title: "Why Is My Website Not Getting Calls? 7 Reasons and Fixes",

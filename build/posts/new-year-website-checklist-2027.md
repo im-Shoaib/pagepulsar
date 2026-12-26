@@ -82,7 +82,7 @@ Google increasingly answers questions about your business directly, drawing on y
 
 ### 12. Refresh photos and check accessibility basics
 
-Replace photos that scream December — decorations, seasonal stock, a team photo of people who have left — with current, real photos of your premises, team and work. While you are there, check the basics everyone benefits from: readable text size, good contrast, buttons that are easy to tap, and alt text on key images. You can run your homepage through our [free accessibility checker](/accessibility-checker/) for a quick first pass.
+Replace photos that scream December — decorations, seasonal stock, a team photo of people who have left — with current, real photos of your premises, team and work. While you are there, check the basics everyone benefits from: readable text size, good contrast, buttons that are easy to tap, and alt text on key images. You can run your homepage through our [free accessibility checker](/website-accessibility-checker/) for a quick first pass.
 
 One clarification, because January headlines often blur it: the ADA Title II web-accessibility deadlines in the news apply to state and local governments, not to private small businesses. That does not make accessibility optional as good practice — accessible sites serve more customers — but a private business should not panic-buy compliance services off the back of a government deadline.
 
