@@ -64,7 +64,7 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium for cover rendering
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright sharp
           npx playwright install chromium
       - name: Render cover for the January post
         run: node build/make-cover.mjs new-year-website-checklist-2027
