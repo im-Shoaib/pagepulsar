@@ -68,6 +68,19 @@ jobs:
           npx playwright install chromium
       - name: Render cover for the January post
         run: node build/make-cover.mjs new-year-website-checklist-2027
+      - name: Generate cover variants the templates reference
+        run: |
+          node <<'NODE'
+          const sharp = require('sharp');
+          const base = 'src/assets/img/blog/new-year-website-checklist-2027';
+          (async () => {
+            await sharp(base + '.png').resize(800).webp({ quality: 82 }).toFile(base + '-800.webp');
+            await sharp(base + '.png').resize(1200).webp({ quality: 82 }).toFile(base + '-1200.webp');
+            await sharp(base + '.png').resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 85 }).toFile(base + '-og.jpg');
+            console.log('Cover variants written');
+          })();
+          NODE
+          ls -la src/assets/img/blog/ | grep new-year
       - name: Build site into docs/
         run: npm run build
       - name: Commit built output
