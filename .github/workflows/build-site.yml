@@ -1,0 +1,83 @@
+name: Build site
+
+# Manual build: generates any missing blog cover, rebuilds docs/ from source,
+# and commits the result back to main. Run after adding/editing a post in
+# build/posts/ so the published site (GitHub Pages from docs/) stays in sync.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Register January 2027 checklist post if missing
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const slug = 'new-year-website-checklist-2027';
+          const indexPath = 'build/posts/index.mjs';
+          let index = fs.readFileSync(indexPath, 'utf8');
+          if (!index.includes(slug)) {
+            const entry = `  {
+              slug: "new-year-website-checklist-2027",
+              file: "new-year-website-checklist-2027.md",
+              title: "New Year Website Checklist 2027: 12 Things to Fix Before January",
+              short: "New Year website checklist 2027",
+              seoTitle: "New Year Website Checklist 2027: 12 Things to Fix Before January",
+              description: "12 things to fix before January: remove old dates, publish 2027 hours and prices everywhere the same day, test your form and phone, and match your Google Business Profile.",
+              dek: "January customers act on what they can verify. Here is how to make your hours, prices and Google listing true, current and in agreement, in one afternoon.",
+              category: "Getting found on Google",
+              coverAlt: "Illustration of a website checklist for the New Year with hours, prices and a Google listing being checked",
+              coverLines: ["New Year website", "checklist 2027"],
+              coverArt: "search",
+              date: "2026-12-26",
+              related: [
+                ["Free website checker", "/"],
+                ["Website accessibility checker", "/website-accessibility-checker/"],
+                ["AI-ready website checker", "/ai-ready-website-checker/"],
+                ["Contractor website checker", "/contractor-website-checker/"]
+              ]
+            },
+          `;
+            index = index.replace('export const POSTS = [\n', 'export const POSTS = [\n' + entry);
+            fs.writeFileSync(indexPath, index);
+            console.log('Inserted post metadata');
+          }
+          const mdPath = 'build/posts/' + slug + '.md';
+          let md = fs.readFileSync(mdPath, 'utf8');
+          md = md.replace('](/accessibility-checker/)', '](/website-accessibility-checker/)');
+          fs.writeFileSync(mdPath, md);
+          NODE
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Chromium for cover rendering
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Render cover for the January post
+        run: node build/make-cover.mjs new-year-website-checklist-2027
+      - name: Build site into docs/
+        run: npm run build
+      - name: Commit built output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/posts/index.mjs build/posts/new-year-website-checklist-2027.md src/assets/img/blog docs
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Publish New Year Website Checklist 2027 (cover + built docs)"
+            git push
+          fi
